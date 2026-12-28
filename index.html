@@ -269,6 +269,14 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 calc(34px + max(env(
   .status-row{flex-direction:column;gap:2px}
   .status-row b{text-align:left}
 }
+
+/* ---------- language toggle ---------- */
+.lang-toggle{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(11,17,40,.55)}
+.lang-toggle button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:800;letter-spacing:.06em;padding:10px 14px;min-height:44px;cursor:pointer}
+.lang-toggle button.active{background:linear-gradient(180deg,var(--ember2),var(--ember));color:#241203}
+.lang-toggle button:focus-visible{outline:2px solid var(--ember2);outline-offset:-2px}
+@media (max-width:900px){.nav .lang-toggle{margin-left:auto}.nav .btn{margin-left:0}}
+@media (max-width:560px){.lang-toggle button{padding:10px 11px}.nav-in{gap:10px}}
 </style>
 </head>
 <body>
@@ -287,6 +295,7 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 calc(34px + max(env(
       <a href="#project">Project Lain</a>
       <a href="#roadmap">Roadmap</a>
     </nav>
+    <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
     <a class="btn btn-play" href="https://adriann22451-code.github.io/Emberfall/" target="_blank" rel="noopener">▶ Main Emberfall</a>
   </div>
 </header>
@@ -561,15 +570,15 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 calc(34px + max(env(
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "shot reveal";
-    btn.setAttribute("aria-label", "Perbesar Story Cinema " + num);
+    btn.setAttribute("aria-label", (document.documentElement.lang === "en" ? "Enlarge Story Cinema " : "Perbesar Story Cinema ") + num);
     btn.innerHTML =
       '<img src="https://raw.githubusercontent.com/adriann22451-code/Emberfall/main/assets_override/story/cinema_' + num + '.jpg" alt="Story Cinema Emberfall adegan ' + num + '" loading="lazy">' +
       "<figcaption>Story Cinema " + num + "</figcaption>";
     btn.addEventListener("click", function(){
       lastFocus = btn;
       lbImg.src = "https://raw.githubusercontent.com/adriann22451-code/Emberfall/main/assets_override/story/cinema_" + num + ".jpg";
-      lbImg.alt = "Story Cinema Emberfall adegan " + num;
-      lbCap.textContent = "Story Cinema " + num + " — adegan sinematik Emberfall";
+      lbImg.alt = "Story Cinema Emberfall " + (document.documentElement.lang === "en" ? "scene " : "adegan ") + num;
+      lbCap.textContent = "Story Cinema " + num + (document.documentElement.lang === "en" ? " — an Emberfall cinematic scene" : " — adegan sinematik Emberfall");
       lb.classList.add("open");
       document.getElementById("lbClose").focus();
     });
@@ -658,6 +667,68 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 calc(34px + max(env(
       }).observe(hero);
     }
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var PAIRS = [["STUDIO GAME", "GAME STUDIO"], ["Fitur", "Features"], ["Galeri", "Gallery"], ["Project Lain", "Other Projects"], ["▶ Main Emberfall", "▶ Play Emberfall"], ["ZVX LABS · Project Game Zico", "ZVX LABS · Zico's Game Projects"], ["Emberfall — MMORPG 2D gaya klasik dari ZVX LABS", "Emberfall — a classic-style 2D MMORPG from ZVX LABS"], ["MMORPG 2D gaya klasik: pilih job, jelajahi", "A classic-style 2D MMORPG: choose your job, explore"], ["20 wilayah", "20 regions"], [", ikuti", ", follow the"], ["Story Quest 24 bab", "24-chapter Story Quest"], [", dan tempa perlengkapanmu sendiri. Sekarang bisa dimainkan di", ", and forge your own gear. Now playable in your"], ["browser", "browser"], ["dan", "and"], ["Android (APK)", "Android (APK)"], ["▶ Main Emberfall Sekarang", "▶ Play Emberfall Now"], ["Lihat Fitur Game", "See Game Features"], ["Versi resmi terakhir", "Latest official version"], ["· 28 Desember 2026 · Akun lokal offline di perangkat — server/multiplayer belum rilis.", "· December 28, 2026 · Local offline account on your device — server/multiplayer not yet released."], ["Job + Lanjutan", "Jobs + Advancements"], ["Wilayah World Map", "World Map Regions"], ["Bab Story Quest", "Story Quest Chapters"], ["Versi Live", "Live Version"], ["Story Cinema Emberfall — adegan sinematik di dalam game.", "Emberfall Story Cinema — a cinematic scene from the game."], ["Project Utama", "Main Project"], ["Emberfall, dunia yang dibangun", "Emberfall, a world built"], ["selangkah demi selangkah", "step by step"], ["(Monster Hunt Online) adalah fokus ZVX LABS saat ini: MMORPG 2D gaya klasik yang terus dikembangkan dan diperbarui. Title screen, death screen Griffin Altar, sampai efek skill — semuanya dibangun dan dipoles langsung di dalam game.", "(Monster Hunt Online) is ZVX LABS' current focus: a classic-style 2D MMORPG that keeps growing and improving. From the title screen and Griffin Altar death screen to skill effects — everything is built and polished right inside the game."], ["Saat ini Emberfall dimainkan dengan", "Emberfall is currently played with a"], ["akun lokal offline", "local offline account"], ["di perangkatmu. Server dan multiplayer", "on your device. The server and multiplayer are"], ["belum rilis", "not yet released"], ["— akan hadir nanti setelah siap, bukan janji tanggal.", "— they will arrive when ready, with no promised date."], ["Status Emberfall", "Emberfall Status"], ["v3.1 — 28 Des 2026", "v3.1 — Dec 28, 2026"], ["Browser & Android (APK)", "Browser & Android (APK)"], ["Akun", "Account"], ["Lokal, offline di perangkat", "Local, offline on your device"], ["BELUM RILIS", "NOT YET RELEASED"], ["Pilih Jalanmu", "Choose Your Path"], ["Enam job,", "Six jobs,"], ["satu takdir", "one destiny"], ["Mulai dari enam job dasar, lalu lanjutkan ke job lanjutan seiring perjalananmu di Emberfall.", "Start with six base jobs, then advance to advanced jobs as your journey through Emberfall continues."], ["Ahli pedang di garis depan. Efek skill spritesheet Swordmaster sudah rilis di v3.1.", "A front-line sword expert. Swordmaster spritesheet skill effects were released in v3.1."], ["Penembak jitu dari kejauhan. Efek skill spritesheet Archer sudah rilis di v3.1.", "A sharpshooter who strikes from afar. Archer spritesheet skill effects were released in v3.1."], ["Petarung kapak yang mengandalkan kekuatan mentah. Frame efek skill-nya sedang disiapkan.", "An axe fighter who relies on raw strength. Its skill-effect frames are in preparation."], ["Penguasa sihir elemen dengan tongkat dan lingkaran mantra.", "A master of elemental magic with staff and spell circles."], ["Bergerak dalam bayangan, menyerang cepat dengan belati ganda.", "Moves through the shadows, striking fast with twin daggers."], ["Penyembuh dan pelindung party dengan cahaya suci.", "A healer and protector of the party, wielding holy light."], ["Setiap job punya", "Every job has an"], ["job lanjutan", "advanced job"], ["untuk dikembangkan lebih jauh.", "to grow into."], ["Di Dalam Game", "Inside the Game"], ["Fitur yang sudah", "Features you can already"], ["bisa dimainkan", "play"], ["Semua yang tercantum di sini adalah fitur yang sudah ada di Emberfall saat ini — bukan daftar janji.", "Everything listed here already exists in Emberfall today — not a list of promises."], ["Peta dunia layar penuh dengan 20 wilayah yang bisa dijelajahi, lengkap dengan detail dan portal antarwilayah.", "A full-screen world map with 20 regions to explore, complete with details and portals between regions."], ["24 bab", "24 chapters"], ["Cerita utama 24 bab yang dihidupkan lewat Story Cinema — adegan sinematik penuh di dalam game.", "A 24-chapter main story brought to life through Story Cinema — full cinematic scenes inside the game."], ["Tempa perlengkapanmu sendiri: craft, enchant, dan refine gear di pandai besi.", "Forge your own equipment: craft, enchant, and refine gear at the blacksmith."], ["Jual-beli perlengkapan dan bahan lewat Market di dalam game.", "Buy and sell equipment and materials through the in-game Market."], ["Berburu otomatis dengan sakelar", "Hunt automatically with an"], ["— atur sendiri apakah monster elite ikut diserang.", "switch — decide for yourself whether elite monsters get attacked too."], ["Sistem Permainan", "Game Systems"], ["Party, Ranking, PvP Arena, War of Emperium, dan Pet — sistem-sistem khas MMORPG klasik di dalam game.", "Party, Ranking, PvP Arena, War of Emperium, and Pets — classic MMORPG systems inside the game."], ["Pencapaian, tugas harian, Mail, dan Event yang memberi alasan untuk kembali setiap hari.", "Achievements, daily tasks, Mail, and Events that give you a reason to return every day."], ["Efek Skill v3.1", "v3.1 Skill Effects"], ["VFX spritesheet skill Swordmaster dan Archer sudah rilis di v3.1; job lain menyusul bertahap.", "Swordmaster and Archer spritesheet skill VFX were released in v3.1; other jobs will follow in stages."], ["Title screen sinematik dan death screen Griffin Altar — gugur bukan akhir perjalanan.", "A cinematic title screen and the Griffin Altar death screen — falling is not the end of the journey."], ["Enam adegan sinematik asli dari dalam game. Ketuk gambar untuk memperbesar.", "Six original cinematic scenes from the game. Tap an image to enlarge it."], ["Project lain &", "Other projects &"], ["eksperimen", "experiments"], ["Selain Emberfall, ZVX LABS juga mengerjakan dan menguji game web lain. Fokus utama saat ini tetap Emberfall.", "Beyond Emberfall, ZVX LABS also builds and tests other web games. Emberfall remains the main focus for now."], ["Project lain dari ZVX LABS.", "Another project from ZVX LABS."], ["Game Web 2D", "2D Web Game"], ["Project game web 2D dari ZVX LABS.", "A 2D web game project from ZVX LABS."], ["Contoh Portofolio", "Portfolio Example"], ["Contoh portofolio game web — bukti kecil bahwa game yang bisa dimainkan lebih meyakinkan daripada sekadar janji.", "A web game portfolio example — small proof that a playable game convinces more than promises alone."], ["Roadmap Singkat", "Short Roadmap"], ["Ke mana", "Where"], ["melangkah", "is heading"], ["Jujur dan tanpa tanggal karangan: yang sudah live, yang sedang dikerjakan, dan yang masih nanti.", "Honest and without invented dates: what is live, what is being worked on, and what comes later."], ["Sekarang · Live", "Now · Live"], ["v3.1 sudah bisa dimainkan", "v3.1 is playable now"], ["Live di browser & Android (APK)", "Live on browser & Android (APK)"], ["6 job + job lanjutan, 20 wilayah", "6 jobs + advanced jobs, 20 regions"], ["Story Quest 24 bab + Story Cinema", "24-chapter Story Quest + Story Cinema"], ["VFX skill Swordmaster & Archer", "Swordmaster & Archer skill VFX"], ["Dalam Pengembangan", "In Development"], ["Efek skill & polesan", "Skill effects & polish"], ["Efek skill job lain — frame Barbarian sedang disiapkan, belum rilis", "Skill effects for other jobs — Barbarian frames are in preparation, not yet released"], ["Perbaikan UI dan bug berkelanjutan", "Ongoing UI improvements and bug fixes"], ["Nanti · Belum Rilis", "Later · Not Yet Released"], ["Server & multiplayer", "Server & multiplayer"], ["Server/multiplayer hadir setelah siap", "Server/multiplayer arrives when ready"], ["Saat ini akun lokal offline di perangkat", "Currently a local offline account on your device"], ["Dunia Emberfall", "The world of Emberfall"], ["menunggumu", "awaits you"], ["Masuk, pilih job pertamamu, dan mulai bab pertama ceritanya — langsung dari browser, tanpa menunggu.", "Jump in, choose your first job, and start the first chapter of the story — right from your browser, no waiting."], ["Punya masukan atau ingin bekerja sama? Hubungi ZVX LABS lewat Zico.", "Have feedback or want to work together? Contact ZVX LABS through Zico."], ["Studio project game Zico", "Zico's game project studio"], ["Emberfall v3.1 · 28 Desember 2026", "Emberfall v3.1 · December 28, 2026"], ["Main Emberfall ↗", "Play Emberfall ↗"], ["ZVX LABS — ke atas", "ZVX LABS — back to top"], ["Navigasi utama", "Main navigation"], ["Keyart Emberfall: enam pahlawan menghadapi naga berkepala tiga Nyxara di atas kota yang membara", "Emberfall key art: six heroes facing Nyxara, the three-headed dragon, above a burning city"], ["Logo Emberfall", "Emberfall logo"], ["Ringkasan Emberfall", "Emberfall summary"], ["Story Cinema Emberfall: naga berkepala tiga menghadapi kristal ember yang menyala", "Emberfall Story Cinema: a three-headed dragon facing a glowing ember crystal"], ["Logo resmi ZVX LABS — Necromancer Hood", "Official ZVX LABS logo — Necromancer Hood"], ["Pratinjau gambar Story Cinema", "Story Cinema image preview"], ["Tutup pratinjau", "Close preview"], ["ZVX LABS, studio project game Zico. Fokus saat ini: Emberfall, MMORPG 2D gaya klasik yang bisa dimainkan di browser dan Android.", "ZVX LABS, Zico's game project studio. Current focus: Emberfall, a classic-style 2D MMORPG playable on browser and Android."]];
+  var toEn = {}, toId = {};
+  PAIRS.forEach(function(pr){ toEn[pr[0]] = pr[1]; toId[pr[1]] = pr[0]; });
+  function norm(t){ return t.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim(); }
+  function translateValue(v, lang){
+    var key = norm(v), map = lang === "en" ? toEn : toId;
+    if (map[key]) return map[key];
+    var m = key.match(/^(Perbesar|Enlarge) Story Cinema (\d+)$/);
+    if (m) return (lang === "en" ? "Enlarge" : "Perbesar") + " Story Cinema " + m[2];
+    m = key.match(/^Story Cinema Emberfall (adegan|scene) (\d+)$/);
+    if (m) return "Story Cinema Emberfall " + (lang === "en" ? "scene " : "adegan ") + m[2];
+    m = key.match(/^Story Cinema (\d+) — (adegan sinematik Emberfall|an Emberfall cinematic scene)$/);
+    if (m) return "Story Cinema " + m[1] + (lang === "en" ? " — an Emberfall cinematic scene" : " — adegan sinematik Emberfall");
+    return null;
+  }
+  function apply(lang){
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("zvx-labs-lang", lang); } catch(e){}
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var tag = n.parentElement && n.parentElement.tagName;
+        return (tag === "SCRIPT" || tag === "STYLE") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var out = translateValue(node.nodeValue, lang);
+      if (out !== null) {
+        var lead = node.nodeValue.match(/^\s*/)[0], tail = node.nodeValue.match(/\s*$/)[0];
+        node.nodeValue = lead + out + tail;
+      }
+    });
+    document.querySelectorAll("[alt],[aria-label]").forEach(function(el){
+      ["alt","aria-label"].forEach(function(attr){
+        if (!el.hasAttribute(attr)) return;
+        var out = translateValue(el.getAttribute(attr), lang);
+        if (out !== null) el.setAttribute(attr, out);
+      });
+    });
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { var mo = translateValue(meta.getAttribute("content"), lang); if (mo !== null) meta.setAttribute("content", mo); }
+    document.querySelectorAll("[data-set-lang]").forEach(function(btn){
+      var active = btn.getAttribute("data-set-lang") === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function(btn){
+    btn.addEventListener("click", function(){ apply(btn.getAttribute("data-set-lang")); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem("zvx-labs-lang"); } catch(e){}
+  var initial = (saved === "en" || saved === "id") ? saved
+    : ((navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "id");
+  apply(initial);
 })();
 </script>
 </body>
